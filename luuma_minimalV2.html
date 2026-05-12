@@ -203,14 +203,14 @@ nav {
 .section-head a:hover { color: var(--fg); border-color: var(--fg); }
 
 .product-main {
-  display: grid; grid-template-columns: 1.1fr 1fr;
-  gap: 1px; background: var(--border); margin-bottom: 1px;
+  display: grid; grid-template-columns: 1.4fr 0.6fr;
+  background: var(--bg);
 }
-.product-info { background: var(--bg); padding: 52px 48px; }
+.product-info { padding: 48px 48px 32px; }
 .product-badge {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 24px;
+  color: var(--accent); margin-bottom: 20px;
 }
 .product-badge::before {
   content: ''; width: 6px; height: 6px;
@@ -218,51 +218,42 @@ nav {
 }
 .product-name {
   font-family: 'DM Serif Display', serif;
-  font-size: clamp(32px, 4vw, 52px);
+  font-size: clamp(28px, 3.5vw, 44px);
   font-weight: 400; letter-spacing: -0.02em;
-  line-height: 1.05; margin-bottom: 14px;
+  line-height: 1.08; margin-bottom: 12px;
 }
 .product-tagline {
   font-family: 'DM Serif Display', serif; font-style: italic;
-  font-size: 18px; color: var(--accent); margin-bottom: 22px;
+  font-size: 16px; color: var(--accent); margin-bottom: 18px;
 }
 .product-body {
-  font-size: 15px; color: var(--muted);
-  line-height: 1.8; margin-bottom: 20px; max-width: 420px;
+  font-size: 14px; color: var(--muted);
+  line-height: 1.75; margin-bottom: 16px; max-width: 420px;
 }
 .product-specs {
-  border-top: 1px solid var(--border); padding-top: 24px;
+  border-top: 1px solid var(--border); padding-top: 18px;
   display: grid; grid-template-columns: 1fr 1fr;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
-.spec-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
-.spec-item:nth-child(odd) { padding-right: 24px; border-right: 1px solid var(--border); }
-.spec-item:nth-child(even) { padding-left: 24px; }
+.spec-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.spec-item:nth-child(odd) { padding-right: 20px; border-right: 1px solid var(--border); }
+.spec-item:nth-child(even) { padding-left: 20px; }
 .spec-key {
   font-size: 10px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
 }
-.spec-val { font-size: 14px; color: var(--fg); font-weight: 400; }
+.spec-val { font-size: 13px; color: var(--fg); font-weight: 400; }
 
 .product-visual {
-  background: var(--light); padding: 52px 48px;
+  background: var(--light);
   display: flex; flex-direction: column;
-  justify-content: center; align-items: center; text-align: center;
+  justify-content: center; align-items: center;
+  border-left: 1px solid var(--border);
+  padding: 6px;
 }
-.product-icon {
-  width: 112px; height: 112px;
-  border: 1px solid var(--border); background: var(--white);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 52px; margin-bottom: 28px;
-}
-.product-pull {
-  font-family: 'DM Serif Display', serif; font-style: italic;
-  font-size: 20px; line-height: 1.4; color: var(--fg);
-  margin-bottom: 14px; max-width: 240px;
-}
-.product-attr {
-  font-size: 11px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--accent);
+.product-visual img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
 }
 
 .coming-strip {
@@ -348,34 +339,193 @@ nav {
   background: rgba(247,245,240,0.06);
 }
 
+/* ── CONTACT ── */
+.contact {
+  background: var(--fg); color: var(--bg);
+  padding: 5px 52px;
+  position: relative;
+  overflow: hidden;
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,135,58,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 100px; align-items: start;
+  position: relative;
+}
+.contact-left .eyebrow {
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+}
+.contact-left h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 400; line-height: 1.12;
+  letter-spacing: -0.02em; margin-bottom: 24px;
+}
+.contact-left .contact-desc {
+  font-size: 15px; color: rgba(247,245,240,0.5);
+  line-height: 1.8; max-width: 340px; margin-bottom: 44px;
+}
+
+/* Intent tabs */
+.contact-intent {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.intent-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid rgba(247,245,240,0.08);
+  cursor: default;
+  transition: border-color .25s, background .25s;
+}
+.intent-item:hover {
+  border-color: rgba(247,245,240,0.2);
+  background: rgba(247,245,240,0.04);
+}
+.intent-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+.intent-label { font-size: 12px; letter-spacing: 0.08em; color: rgba(247,245,240,0.55); }
+.intent-action {
+  margin-left: auto;
+  font-size: 11px; letter-spacing: 0.06em;
+  color: var(--accent); opacity: 0;
+  transition: opacity .25s;
+}
+.intent-item:hover .intent-action { opacity: 1; }
+
+/* Right column */
+.contact-right { padding-top: 0; }
+
+/* Email hero card */
+.contact-email-card {
+  background: rgba(247,245,240,0.04);
+  border: 1px solid rgba(247,245,240,0.1);
+  padding: 32px 32px 28px;
+  margin-bottom: 2px;
+  position: relative; overflow: hidden;
+  transition: border-color .3s, background .3s;
+}
+.contact-email-card:hover {
+  border-color: rgba(200,135,58,0.4);
+  background: rgba(247,245,240,0.06);
+}
+.contact-email-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s ease;
+}
+.contact-email-card:hover::after { transform: scaleX(1); }
+.cec-label {
+  font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(247,245,240,0.35);
+  margin-bottom: 12px;
+}
+.cec-email {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 400; letter-spacing: -0.01em;
+  color: var(--bg); text-decoration: none;
+  display: block; margin-bottom: 20px;
+  transition: color .2s;
+}
+.cec-email:hover { color: var(--accent); }
+.cec-copy-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.45);
+  background: none; border: 1px solid rgba(247,245,240,0.12);
+  padding: 8px 16px; cursor: pointer;
+  transition: all .2s; font-family: inherit;
+}
+.cec-copy-btn:hover {
+  border-color: rgba(247,245,240,0.3);
+  color: var(--bg);
+}
+.cec-copy-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.cec-copy-btn.copied { color: var(--accent); border-color: rgba(200,135,58,0.4); }
+
+/* Info rows */
+.contact-info-rows {
+  border-top: 1px solid rgba(247,245,240,0.08);
+}
+.contact-item {
+  display: grid; grid-template-columns: 110px 1fr;
+  gap: 20px; padding: 18px 0;
+  border-bottom: 1px solid rgba(247,245,240,0.08);
+  align-items: center;
+}
+.contact-key {
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(247,245,240,0.35);
+}
+.contact-val {
+  font-size: 13px; color: rgba(247,245,240,0.75); font-weight: 400;
+  line-height: 1.5;
+}
+.contact-val a {
+  color: var(--accent); text-decoration: none;
+  transition: opacity .2s;
+}
+.contact-val a:hover { opacity: 0.7; }
+
+/* Response time badge */
+.contact-meta {
+  margin-top: 20px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; color: rgba(247,245,240,0.3);
+  letter-spacing: 0.04em;
+}
+.contact-meta::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #5cb85c;
+  box-shadow: 0 0 6px rgba(92,184,92,0.5);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
 /* ── FOOTER ── */
 footer { border-top: 1px solid var(--border); }
 .footer-main {
   max-width: 1200px; margin: 0 auto;
-  padding: 52px 52px 32px;
+  padding: 36px 52px;
   display: flex; justify-content: space-between;
-  align-items: flex-start; gap: 40px; flex-wrap: wrap;
+  align-items: center; gap: 40px; flex-wrap: wrap;
 }
 .footer-name {
   font-family: 'DM Serif Display', serif;
-  font-size: 17px; font-weight: 400; margin-bottom: 6px;
+  font-size: 14px; font-weight: 400;
 }
 .footer-name span { color: var(--accent); }
-.footer-fullname { font-size: 11px; color: var(--muted); letter-spacing: 0.03em; line-height: 1.6; }
-.footer-en { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; margin-top: 2px; }
-.footer-industry {
-  font-size: 11px; color: var(--accent);
-  letter-spacing: 0.08em; text-transform: uppercase; margin-top: 10px;
-}
-.footer-links { display: flex; gap: 28px; list-style: none; padding-top: 4px; }
+.footer-en { font-size: 10px; color: var(--muted); letter-spacing: 0.02em; margin-top: 2px; }
+.footer-links { display: flex; gap: 24px; list-style: none; }
 .footer-links a {
-  font-size: 12px; color: var(--muted);
-  text-decoration: none; letter-spacing: 0.05em; transition: color .2s;
+  font-size: 11px; color: var(--muted);
+  text-decoration: none; letter-spacing: 0.04em; transition: color .2s;
 }
 .footer-links a:hover { color: var(--fg); }
 .footer-bottom {
   max-width: 1200px; margin: 0 auto;
-  padding: 18px 52px 32px;
+  padding: 16px 52px 28px;
   border-top: 1px solid var(--border);
   display: flex; justify-content: space-between;
   align-items: center; gap: 16px; flex-wrap: wrap;
@@ -389,25 +539,193 @@ footer { border-top: 1px solid var(--border); }
 .fi { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
 .fi.on { opacity: 1; transform: translateY(0); }
 
-/* ── RESPONSIVE ── */
-@media (max-width: 900px) {
-  nav { padding: 0 24px; }
+/* ── HAMBURGER MENU ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; justify-content: center; align-items: center;
+  width: 40px; height: 40px; cursor: pointer;
+  gap: 5px; background: none; border: none; padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--fg); transition: all .3s ease;
+  transform-origin: center;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.nav-mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: rgba(247,245,240,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 99;
+  padding: 0;
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.nav-mobile-drawer.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+.nav-mobile-drawer ul {
+  list-style: none; padding: 8px 0 16px;
+}
+.nav-mobile-drawer ul li a {
+  display: block; padding: 14px 28px;
+  font-size: 15px; color: var(--fg);
+  text-decoration: none; letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border);
+  transition: background .2s;
+}
+.nav-mobile-drawer ul li:last-child a { border-bottom: none; }
+.nav-mobile-drawer ul li a:active { background: var(--light); }
+
+/* ── TABLET (iPad: 768px – 1024px) ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  nav { padding: 0 32px; }
+  .nav-links { gap: 24px; }
+  .nav-cta { padding: 8px 16px; font-size: 12px; }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    padding: 64px 32px 0;
+    min-height: 100vh;
+  }
+  .hero-left { padding: 60px 40px 60px 0; }
+  .hero-right { padding: 60px 0 60px 40px; }
+  .identity-block { padding: 28px; }
+  .identity-name { font-size: 18px; }
+
+  .business { padding: 60px 32px; }
+  .business-inner { grid-template-columns: 160px 1fr; gap: 48px; }
+  .biz-cards { grid-template-columns: 1fr 1fr; }
+  .biz-card { padding: 24px 20px; }
+
+  .product { padding: 72px 32px; }
+  .product-main { grid-template-columns: 1.3fr 0.7fr; }
+  .product-info { padding: 36px 36px 28px; }
+  .product-body { max-width: 100%; }
+
+  .coming-strip { grid-template-columns: 1fr 1fr; }
+  .cs-card { padding: 24px 28px; }
+
+  .about { padding: 72px 32px; gap: 48px; }
+  .philosophy { padding: 80px 32px; }
+
+  .contact { padding: 80px 32px; }
+  .contact-inner { gap: 60px; }
+  .cec-email { font-size: clamp(16px, 2vw, 22px); }
+}
+
+/* ── MOBILE + small tablet (≤ 768px) ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
   .nav-links { display: none; }
-  .hero { grid-template-columns: 1fr; padding: 96px 24px 40px; }
-  .hero-left { padding: 40px 0; border-right: none; border-bottom: 1px solid var(--border); }
-  .hero-right { padding: 40px 0 0; }
-  .business { padding: 60px 24px; }
-  .business-inner { grid-template-columns: 1fr; gap: 32px; }
+  .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-mobile-drawer { display: block; }
+
+  /* Hero */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 80px 20px 40px;
+    min-height: auto;
+    gap: 0;
+  }
+  .hero-left {
+    padding: 36px 0 32px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 { font-size: clamp(36px, 9vw, 52px); margin-bottom: 20px; }
+  .hero-desc { font-size: 14px; margin-bottom: 32px; max-width: 100%; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .btn-primary { width: 100%; text-align: center; padding: 14px 24px; }
+  .hero-right { padding: 28px 0 0; }
+  .identity-block { padding: 24px 20px; }
+  .identity-name { font-size: 17px; margin-bottom: 20px; }
+  .identity-row { font-size: 12px; padding: 11px 0; }
+  .identity-row-key { min-width: 64px; }
+
+  /* Business */
+  .business { padding: 52px 20px; }
+  .business-inner { grid-template-columns: 1fr; gap: 28px; }
   .biz-cards { grid-template-columns: 1fr; }
-  .product { padding: 60px 24px; }
+  .biz-card { padding: 24px 20px; }
+
+  /* Product */
+  .product { padding: 52px 20px; }
+  .section-head { margin-bottom: 32px; }
   .product-main { grid-template-columns: 1fr; }
-  .product-visual { display: none; }
+  .product-info { padding: 28px 20px 20px; }
+  .product-body { max-width: 100%; font-size: 14px; }
+  .product-visual {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 24px 20px;
+    min-height: 200px;
+  }
+  .product-visual img { max-height: 240px; }
+  .product-specs { grid-template-columns: 1fr 1fr; }
   .coming-strip { grid-template-columns: 1fr; }
-  .about { grid-template-columns: 1fr; gap: 32px; padding: 60px 24px; }
+  .cs-card { padding: 20px 20px; gap: 16px; }
+  .cs-title { font-size: 15px; }
+
+  /* About */
+  .about { grid-template-columns: 1fr; gap: 24px; padding: 52px 20px; }
   .about-right { padding-top: 0; }
-  .philosophy { padding: 80px 24px; }
-  .footer-main { padding: 40px 24px 24px; flex-direction: column; }
-  .footer-bottom { padding: 16px 24px 28px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .about-right p { font-size: 14px; }
+
+  /* Philosophy */
+  .philosophy { padding: 64px 20px; }
+  .philosophy p { font-size: 14px; margin-bottom: 32px; }
+  .philosophy-btn { width: 100%; text-align: center; display: block; }
+
+  /* Contact */
+  .contact { padding: 52px 20px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+  .contact-left .contact-desc { max-width: 100%; font-size: 14px; margin-bottom: 28px; }
+  .contact-intent { gap: 6px; }
+  .intent-item { padding: 12px 14px; gap: 10px; }
+  .intent-label { font-size: 11px; }
+  .intent-action { display: none; }
+  .contact-email-card { padding: 20px 20px 18px; }
+  .cec-email { font-size: clamp(15px, 4.5vw, 20px); margin-bottom: 16px; }
+  .cec-copy-btn { width: 100%; justify-content: center; padding: 10px 16px; }
+  .contact-item { grid-template-columns: 90px 1fr; gap: 12px; padding: 14px 0; }
+  .contact-val { font-size: 12px; }
+  .contact-meta { font-size: 10px; }
+
+  /* Footer */
+  .footer-main {
+    padding: 24px 20px;
+    flex-direction: column; align-items: flex-start; gap: 20px;
+  }
+  .footer-links { gap: 20px; flex-wrap: wrap; }
+  .footer-bottom {
+    padding: 14px 20px 24px;
+    flex-direction: column; align-items: flex-start; gap: 6px;
+  }
+  .footer-copy { font-size: 10px; line-height: 1.6; }
+  .footer-icp { font-size: 10px; }
+}
+
+/* ── SMALL PHONE (≤ 375px) ── */
+@media (max-width: 375px) {
+  .hero h1 { font-size: 34px; }
+  .identity-row-val { text-align: right; font-size: 11px; }
+  .product-specs { grid-template-columns: 1fr; }
+  .spec-item:nth-child(odd) { border-right: none; padding-right: 0; }
+  .spec-item:nth-child(even) { padding-left: 0; }
+  .contact-item { grid-template-columns: 1fr; gap: 4px; }
+  .contact-key { font-size: 9px; }
 }
 </style>
 </head>
@@ -425,8 +743,19 @@ footer { border-top: 1px solid var(--border); }
     <li><a href="#about">关于我们</a></li>
     <li><a href="#contact">联系我们</a></li>
   </ul>
-  <a href="#product" class="nav-cta">体验首款游戏</a>
+  <a href="#product" class="nav-cta">了解首款游戏</a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="nav-mobile-drawer" id="navDrawer">
+  <ul>
+    <li><a href="#product" class="drawer-link">产品</a></li>
+    <li><a href="#business" class="drawer-link">业务</a></li>
+    <li><a href="#about" class="drawer-link">关于我们</a></li>
+    <li><a href="#contact" class="drawer-link">联系我们</a></li>
+  </ul>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -441,7 +770,7 @@ footer { border-top: 1px solid var(--border); }
       我们是一家专注游戏研发与发行的科技公司，立足上海，致力于为玩家带来简单、直接、让人发自内心开心的游戏体验。
     </p>
     <div class="hero-actions fi" style="transition-delay:.3s">
-      <a href="#product" class="btn-primary">体验飞镖大作战</a>
+      <a href="#product" class="btn-primary">了解飞镖大作战</a>
       <a href="#about" class="btn-text">了解公司 →</a>
     </div>
   </div>
@@ -521,7 +850,7 @@ footer { border-top: 1px solid var(--border); }
       <div class="product-name">飞镖大作战</div>
       <div class="product-tagline">瞄准、出手、绝杀。</div>
       <p class="product-body">飞镖大作战是遛马网络科技推出的首款休闲竞技游戏。规则一看就懂，对决一触即发。无论是和朋友随机一局，还是冲击排行榜顶端，每一次出镖都让人屏息。</p>
-      <p class="product-body">我们做这款游戏只想解决一个问题：怎样让两个人在三分钟内争得面红耳赤，最后一起大笑。</p>
+
       <div class="product-specs">
         <div class="spec-item">
           <div class="spec-key">游戏类型</div>
@@ -540,12 +869,10 @@ footer { border-top: 1px solid var(--border); }
           <div class="spec-val">免费下载</div>
         </div>
       </div>
-      <a href="#" class="btn-primary">立即下载体验</a>
+ 
     </div>
     <div class="product-visual">
-      <div class="product-icon">🎯</div>
-      <p class="product-pull">"再来一局，这次我肯定能赢。"</p>
-      <p class="product-attr">— 每个飞镖大作战玩家</p>
+      <img src="feibiaogame.png" alt="飞镖大作战">      
     </div>
   </div>
 
@@ -578,7 +905,6 @@ footer { border-top: 1px solid var(--border); }
   <div class="about-right fi" style="transition-delay:.12s">
     <div class="about-divider"></div>
     <p>遛马网络科技（上海）有限公司成立于 2026 年，是一家专注于游戏研发与发行的独立游戏公司。核心团队由资深游戏开发者、设计师与运营人员组成，在游戏行业拥有多年经验。</p>
-    <p>我们不追求爆款公式，只追求每一款游戏背后真实的情感与意义。我们相信，做游戏最重要的初心，是让玩的人发自内心地开心——那种忍不住多来一局、忍不住叫上朋友的感觉，就是我们每天来上班的理由。</p>
     <p>我们的名字来自一种信念：好游戏，就像带着你的马出去遛弯——没有目的地，只有路上的风景。</p>
   </div>
 </section>
@@ -587,35 +913,75 @@ footer { border-top: 1px solid var(--border); }
 <section class="philosophy">
   <div class="philosophy-inner">
     <p class="philosophy-label">我们的理念</p>
-    <h2>做让人<em>发笑</em>的游戏，<br>而非有流量的产品。</h2>
+    <h2>做让人<em>快乐</em>的游戏，<br>而非有流量的产品。</h2>
     <p>我们不相信游戏只是商品。每一款作品，都应该能让玩家在某个瞬间停下来，感受，然后忍不住笑出来——"再来一局。"</p>
     <a href="#contact" class="philosophy-btn">与我们合作 →</a>
   </div>
 </section>
 
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner fi">
+    <div class="contact-left">
+      <p class="contact-desc">无论是商务合作、产品咨询，还是想加入我们的团队——我们都期待听到你的声音。</p>
+
+      <div class="contact-intent">
+        <div class="intent-item">
+          <div class="intent-dot"></div>
+          <span class="intent-label">商务合作 · 渠道对接 · 联合发行</span>
+          <span class="intent-action">发送邮件 →</span>
+        </div>
+        <div class="intent-item">
+          <div class="intent-dot"></div>
+          <span class="intent-label">产品咨询 · 玩家反馈 · 媒体合作</span>
+          <span class="intent-action">发送邮件 →</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <!-- Email hero card -->
+      <div class="contact-email-card">
+        <div class="cec-label">首选联系方式</div>
+        <a href="mailto:jun_li@6m-game.com" class="cec-email">jun_li@6m-game.com</a>
+        <button class="cec-copy-btn" id="copyEmailBtn" onclick="copyEmail(this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制邮箱
+        </button>
+      </div>
+
+      <!-- Info rows -->
+      <div class="contact-info-rows">
+        <div class="contact-item">
+          <span class="contact-key">公司名称</span>
+          <span class="contact-val">遛马网络科技（上海）有限公司</span>
+        </div>
+          
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
-<footer id="contact">
+<footer>
   <div class="footer-main">
     <div>
-      <div class="footer-name">遛<span>马</span>网络科技（上海）有限公司</div>
+      <div class="footer-name">遛<span>马</span>游戏</div>
       <div class="footer-en">Liuma Network Technology (Shanghai) Co., Ltd.</div>
-      <div class="footer-industry">游戏研发 · 游戏发行</div>
     </div>
     <ul class="footer-links">
-      <li><a href="#product">产品介绍</a></li>
-      <li><a href="#business">推广业务</a></li>
-      <li><a href="#about">关于我们</a></li>
-      <li><a href="#">加入我们</a></li>
-      <li><a href="#">商务合作</a></li>
+      <li><a href="#product">产品</a></li>
+      <li><a href="#business">业务</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#contact">联系</a></li>
     </ul>
   </div>
   <div class="footer-bottom">
     <p class="footer-copy">
       © 2026 遛马网络科技（上海）有限公司 &nbsp;·&nbsp; 保留所有权利
-      &nbsp;·&nbsp; <a href="#">隐私政策</a>
-      &nbsp;·&nbsp; <a href="#">服务条款</a>
     </p>
-    <p class="footer-icp">沪ICP备XXXXXXXX号</p>
+    <p class="footer-icp">沪ICP备2026019473号</p>
   </div>
 </footer>
 
@@ -627,6 +993,41 @@ footer { border-top: 1px solid var(--border); }
   setTimeout(() => {
     document.querySelectorAll('.hero .fi').forEach(el => el.classList.add('on'));
   }, 80);
+
+  // Hamburger menu
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('navDrawer');
+  if (hamburger && drawer) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      drawer.classList.toggle('open');
+    });
+    document.querySelectorAll('.drawer-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        drawer.classList.remove('open');
+      });
+    });
+  }
+
+  function copyEmail(btn) {
+    navigator.clipboard.writeText('jun_li@6m-game.com').then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2"><polyline points="20 6 9 17 4 12"/></svg> 已复制`;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> 复制邮箱`;
+      }, 2200);
+    });
+  }
+
+  // Intent items link to mailto
+  document.querySelectorAll('.intent-item').forEach(item => {
+    item.style.cursor = 'pointer';
+    item.addEventListener('click', () => {
+      window.location.href = 'mailto:jun_li@6m-game.com';
+    });
+  });
 </script>
 </body>
 </html>

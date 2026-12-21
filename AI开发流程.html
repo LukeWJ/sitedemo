@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三人 AI 协作 Workspace · 人守两端，Agent 执行中间</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --sub:#475569; --border:#e2e8f0;
+          --ai:#7c3aed; --ai-bg:#f5f3ff; --hu:#d97706; --hu-bg:#fffbeb; --hu-bd:#fde68a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+         background:var(--bg); color:var(--text); padding:32px 20px; line-height:1.5; }
+  .container { max-width:1200px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:18px; }
+  .header h1 { font-size:24px; margin-bottom:6px; }
+  .header p { font-size:14px; color:var(--sub); }
+  h2.sec { font-size:17px; margin:30px 0 12px; }
+  code { font-size:12px; background:#fff; padding:0 4px; border-radius:4px; }
+
+  .intent { background:#fff; border:1px solid var(--border); border-left:4px solid var(--ai); border-radius:10px;
+            padding:8px 14px; margin-bottom:14px; font-size:12.5px; color:var(--sub); }
+  .intent b { color:var(--text); }
+  .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+  .pr { background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 12px; font-size:12.5px; color:var(--sub); }
+  .pr b { display:block; color:var(--text); font-size:13.5px; }
+
+  /* 三区主流程 */
+  .flow { display:grid; grid-template-columns:1fr 78px 1.25fr 78px 1fr; gap:10px; align-items:stretch; }
+  .zone { --c:#2563eb; --bg:#eff6ff; --bd:#bfdbfe;
+    background:var(--card); border:2px solid var(--bd); border-top:5px solid var(--c); border-radius:12px;
+    padding:16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 4px 6px -1px rgba(0,0,0,.05); }
+  .z2 { --c:#7c3aed; --bg:#f5f3ff; --bd:#ddd6fe; }
+  .z3 { --c:#059669; --bg:#ecfdf5; --bd:#a7f3d0; }
+  .zone-head { padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .zone-head h3 { font-size:16px; color:var(--c); }
+  .zone-head small { font-size:12px; color:var(--sub); }
+
+  .human, .agent { border-radius:8px; padding:9px 11px; font-size:12.5px; color:var(--sub); }
+  .human { background:var(--hu-bg); border:2px solid var(--hu); }
+  .agent { background:var(--ai-bg); border:1px solid #ddd6fe; }
+  .human h4 { font-size:12.5px; color:var(--hu); margin-bottom:2px; }
+  .agent h4 { font-size:12.5px; color:var(--ai); margin-bottom:2px; }
+  .human ul, .agent ul { padding-left:15px; } .human li + li, .agent li + li { margin-top:2px; }
+  .human .who { font-weight:700; color:var(--text); }
+  .artifact { margin-top:auto; padding:8px 11px; border-radius:8px; font-size:12.5px; font-weight:600;
+              background:var(--bg); color:var(--c); border:1px dashed var(--c); }
+
+  .link { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; }
+  .link span { font-size:11.5px; font-weight:600; color:#334155; background:var(--border); padding:4px 6px; border-radius:6px; }
+  .link b { font-size:24px; color:#64748b; line-height:1; }
+
+  .feedback { margin-top:10px; text-align:center; font-size:12.5px; font-weight:600; color:#fff;
+              background:#1e293b; border-radius:10px; padding:8px 14px; }
+
+  /* 底层 */
+  .infra { background:#1e293b; border:2px solid #334155; border-radius:14px; padding:16px 18px; color:#f8fafc; margin-top:20px; }
+  .infra > h3 { font-size:14px; color:#fbbf24; margin-bottom:8px; }
+  .sub { font-size:12px; color:#94a3b8; margin:2px 0 6px; }
+  .base5 { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:10px; }
+  .triple { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .box { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:10px 12px; font-size:12.5px; color:#cbd5e1; }
+  .box b { display:block; color:#38bdf8; font-size:13.5px; }
+  .box em { font-style:normal; color:#fbbf24; font-size:11.5px; }
+
+  pre.tree { background:#0f172a; color:#e2e8f0; border-radius:12px; padding:14px 20px;
+    font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-x:auto; }
+  pre.tree i { color:#94a3b8; font-style:normal; }
+
+  @media (max-width:960px) {
+    .flow, .principles, .base5, .triple { grid-template-columns:1fr; }
+    .link { flex-direction:row; justify-content:center; } .link b { transform:rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>三人 AI 协作 Workspace</h1>
+    <p>首端确认需求与方向 · 中间 Agent 完成开发与上线 · 末端最终验收并优化整个流程</p>
+  </div>
+
+  <!-- 初衷与痛点为按原文推断，请确认 -->
+  <div class="intent"><b>要解决的问题：</b>三人小团队承接客户定制项目，需求模糊且反复、客户与开发直接扯皮、AI 的质量与成本难控。<b>做法：</b>明确人与 AI 的分工，只在必要处设人工卡点，并让流程持续改进。</div>
+
+  <div class="principles">
+    <div class="pr"><b>人守两端</b>首端定“做什么”，末端定“对不对”</div>
+    <div class="pr"><b>写验分离</b>验证只依据验收标准，不看实现</div>
+    <div class="pr"><b>AI 不改自己的裁判</b>评测与硬护栏只有人能改</div>
+  </div>
+
+  <div class="flow">
+
+    <!-- 首端 -->
+    <section class="zone z1">
+      <div class="zone-head"><h3>① 共创区</h3><small>PI WEB 沙盒 · 客户 + BA</small></div>
+      <div class="human">
+        <h4>🧑 人守：确认需求与研发方向</h4>
+        <ul>
+          <li><span class="who">客户</span>：说想法，对预览说“是 / 不是”</li>
+          <li><span class="who">BA</span>：把关业务规则，拍板方向（G1）</li>
+        </ul>
+      </div>
+      <div class="agent">
+        <h4>🤖 Agent 执行</h4>
+        <ul>
+          <li>对话改原型，实时预览</li>
+          <li>追问澄清，草拟验收标准</li>
+          <li>检查业务规则冲突</li>
+        </ul>
+      </div>
+      <div class="artifact">📦 需求包：锁定 HTML + 验收标准草稿 + 变更摘要</div>
+    </section>
+
+    <div class="link"><span>G1 锁定<br>写入 01-raw-req/</span><b>➔</b></div>
+
+    <!-- 中间 -->
+    <section class="zone z2">
+      <div class="zone-head"><h3>② 开发区</h3><small>Claude Code Agent 团队 · 开发把关</small></div>
+      <div class="human">
+        <h4>🧑 人守：确认开发 Spec 与验收标准（G2）</h4>
+        <ul>
+          <li><span class="who">开发</span>：审 Spec、数据模型，确认验收标准可测、测试覆盖到位</li>
+        </ul>
+      </div>
+      <div class="agent">
+        <h4>🤖 Agent 执行：开发 → 验证 → 上线</h4>
+        <ul>
+          <li>规划 Agent：出 Spec，拆任务</li>
+          <li>实现 Agents：API / 后台 / 小程序并行编码，导出 Swagger</li>
+          <li>验证 Agent（独立）：契约 / E2E / 冒烟，失败退回自修</li>
+          <li>发布 Agent：构建部署到体验环境，备好回滚</li>
+        </ul>
+      </div>
+      <div class="artifact">📦 三端源码 + Spec + 测试集 + 体验环境</div>
+    </section>
+
+    <div class="link"><span>体验环境就绪<br>交付验收</span><b>➔</b></div>
+
+    <!-- 末端 -->
+    <section class="zone z3">
+      <div class="zone-head"><h3>③ 改进区</h3><small>第三人 + 客户</small></div>
+      <div class="human">
+        <h4>🧑 人守：最终验收 + 流程优化审批（G3）</h4>
+        <ul>
+          <li><span class="who">第三人 + 客户</span>：真机体验、边界、观感，授权正式发版</li>
+          <li><span class="who">第三人</span>：审批改进提案</li>
+        </ul>
+      </div>
+      <div class="agent">
+        <h4>🤖 Agent 执行</h4>
+        <ul>
+          <li>汇总测试报告与风险盲区</li>
+          <li>复盘并起草改进：提示词 / Skill / 规则 / 组件</li>
+          <li>跑评测回放，证明改进有效</li>
+        </ul>
+      </div>
+      <div class="artifact">📦 验收报告 / 可发布版本 + 已批准的改进</div>
+    </section>
+
+  </div>
+
+  <div class="feedback">↩ 反馈优化：验收发现的需求问题 → 回共创区；复盘得出的改进 → 更新底层提示词、Skill 与规则，反哺三个区</div>
+
+  <!-- 底层 -->
+  <div class="infra">
+    <h3>🏗️ 底层：运行底座 + 护栏与进化（守护人：第三人）</h3>
+    <div class="sub">运行底座 · 2核4G Linux · 零 Docker 裸跑</div>
+    <!-- 除 Magpie、sandbox、2C4G 外，其余为按上下文补全，请按实际修改 -->
+    <div class="base5">
+      <div class="box"><b>🐦 Magpie 网关</b>单文件 ~40MB<br>共创：受限 Key（日限 ¥15）<br>开发：主力账号池</div>
+      <div class="box"><b>🧪 PI WEB 沙盒</b><code>/srv/sandbox/</code><br>仅前端 + Mock 数据</div>
+      <div class="box"><b>🌐 Nginx</b>测试域名 · HTTPS</div>
+      <div class="box"><b>🚀 CI/CD</b>合并 main 自动构建部署</div>
+      <div class="box"><b>🗄️ 测试数据库</b>与沙盒互相隔离</div>
+    </div>
+    <div class="sub">护栏与进化 · 改进区的改动落在这里</div>
+    <div class="triple">
+      <div class="box"><b>软层</b>提示词 · Skill · CLAUDE.md<br><em>改得快 · AI 可提议 · 人审批</em></div>
+      <div class="box"><b>硬层</b>权限 · Hooks · CI 关卡 · 预算<br><em>机制强制 · 只有人能改</em></div>
+      <div class="box"><b>度量与评测</b>事件日志 · 评测回放集<br><em>改进依据 · 只有人能改评测集</em></div>
+    </div>
+  </div>
+
+  <h2 class="sec">📁 Workspace 目录结构</h2>
+  <!-- 除 01-raw-req/ 与 /srv/sandbox/ 外，其余目录为推测，请按实际修改 -->
+<pre class="tree">/srv/sandbox/            <i># 共创区：隔离沙盒，仅前端 + Mock 数据</i>
+workspace/               <i># 主仓（main 仅人可合并，触发 CI/CD）</i>
+├── CLAUDE.md            <i># 项目规则：Agent 的长期记忆（软层）</i>
+├── 01-raw-req/          <i># 需求包（带版本）：共创区唯一出口</i>
+├── 02-spec/             <i># Spec + 验收标准（G2 确认）</i>
+├── tests/               <i># 从验收标准生成的测试集</i>
+├── api/  admin/  miniapp/   <i># .NET Core API · 管理后台 · 微信小程序</i>
+└── .agents/             <i># Agent 角色、权限、预算与 Skill 配置</i></pre>
+
+</div>
+</body>
+</html>
